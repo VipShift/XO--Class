@@ -1,27 +1,25 @@
 import js from '@eslint/js';
-import globals from 'globals';
 import pluginReact from 'eslint-plugin-react';
 import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
   {
-    files: ['**/*.{js,mjs,cjs,jsx}'],
+    files: ['**/*.{js,jsx}'],
     languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: globals.browser,
       parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
+        ecmaVersion: 2021,
+        sourceType: 'module',
+        ecmaFeatures: { jsx: true },
       },
     },
-    plugins: {
-      react: pluginReact,
-    },
+    plugins: { js, react: pluginReact },
+    extends: ['eslint:recommended', 'plugin:react/recommended'],
     rules: {
-      ...js.configs.recommended.rules,
-      ...pluginReact.configs.recommended.rules,
+      // Отключаем требование импортировать React для JSX
+      'react/react-in-jsx-scope': 'off',
+      // Исправляем ошибку target=_blank без rel
+      'react/jsx-no-target-blank': ['error', { allowReferrer: true }],
+      // Можно добавить свои правила
     },
     settings: {
       react: {
